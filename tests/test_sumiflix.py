@@ -43,10 +43,15 @@ def test_serves_sumiflix_frontend_and_assets(client: TestClient):
     assert res.status_code == 200
     assert "SUMIFLIX" in res.text
 
-    for asset in ["/static/css/style.css", "/static/js/posters.js", "/static/js/app.js"]:
+    for asset in [
+        "/static/css/style.css",
+        "/static/js/posters.js",
+        "/static/js/app.js",
+        "/static/images/konduri-hero.jpg",
+    ]:
         r = client.get(asset)
         assert r.status_code == 200
-        assert len(r.text.strip()) > 0
+        assert len(r.content) > 0
 
 
 def test_html_contains_expected_netflix_ids():
@@ -56,6 +61,7 @@ def test_html_contains_expected_netflix_ids():
         "profileGate",
         "appShell",
         "navbar",
+        "heroPhoto",
         "projectsTrack",
         "skillsTrack",
         "experienceTrack",

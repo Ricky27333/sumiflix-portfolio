@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUMIFLIX — Konduri Sumiyonu | Portfolio</title>
+  <title>SUMIFLIX — Konduri Sumiyonu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,32 +19,33 @@
     <h1 class="gate-title">Who's exploring Konduri's portfolio?</h1>
     <div class="profile-grid">
       <button class="profile-card" data-profile="Recruiter">
-        <div class="avatar avatar-red" aria-hidden="true">
-          <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
+        <div class="avatar avatar-photo">
+          <img src="/static/images/konduri-hero.jpg" alt="Konduri Sumiyonu" />
+          <span class="avatar-ring"></span>
         </div>
         <span class="profile-name">Recruiter</span>
       </button>
       <button class="profile-card" data-profile="Tech Lead">
-        <div class="avatar avatar-blue" aria-hidden="true">
+        <div class="avatar avatar-crimson" aria-hidden="true">
           <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
         </div>
         <span class="profile-name">Tech Lead</span>
       </button>
       <button class="profile-card" data-profile="Client">
-        <div class="avatar avatar-gold" aria-hidden="true">
+        <div class="avatar avatar-obsidian" aria-hidden="true">
           <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
         </div>
         <span class="profile-name">Client</span>
       </button>
       <button class="profile-card" data-profile="Guest">
-        <div class="avatar avatar-green" aria-hidden="true">
+        <div class="avatar avatar-charcoal" aria-hidden="true">
           <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
         </div>
         <span class="profile-name">Guest</span>
       </button>
     </div>
     <div class="gate-actions">
-      <button class="nf-btn secondary" id="gateResumeBtn">Skip Intro &amp; Open Resume</button>
+      <button class="nf-btn secondary" id="gateResumeBtn">Skip Intro &amp; View Resume</button>
     </div>
   </section>
 
@@ -81,16 +82,16 @@
           />
         </div>
 
-        <button class="nf-btn small outline" id="openResumeBtn">Quick Resume</button>
+        <button class="nf-btn small outline" id="openResumeBtn">Resume Dossier</button>
 
         <button class="viewer-pill" id="switchProfileBtn" title="Switch viewer profile">
-          <span class="mini-avatar" id="miniAvatar"></span>
+          <img src="/static/images/konduri-hero.jpg" alt="" class="mini-avatar-img" id="miniAvatar" />
           <span id="viewerLabel">Recruiter</span>
         </button>
       </div>
     </header>
 
-    <!-- Search Results Overlay Section (hidden unless searching) -->
+    <!-- Search Results Section -->
     <section class="search-results hidden" id="searchResultsSection">
       <div class="row-header">
         <h2 id="searchResultsTitle">Search Results</h2>
@@ -99,16 +100,24 @@
       <div class="search-grid" id="searchGrid"></div>
     </section>
 
-    <!-- Hero Billboard -->
+    <!-- Cinematic Full Red & Black Hero Billboard -->
     <section class="hero" id="hero">
-      <div class="hero-backdrop" id="heroBackdrop"></div>
-      <div class="hero-vignette"></div>
+      <div class="hero-media">
+        <img
+          src="/static/images/konduri-hero.jpg"
+          alt="Konduri Sumiyonu"
+          class="hero-photo"
+          id="heroPhoto"
+        />
+        <div class="hero-red-glow"></div>
+        <div class="hero-vignette"></div>
+      </div>
 
       <div class="hero-content">
         <div class="n-series-tag">
           <span class="n-mark">N</span>
           <span>ORIGINAL PORTFOLIO</span>
-          <span class="top10-pill">#1 IN QIS • BYTEXL RANK 7</span>
+          <span class="top10-pill">BYTEXL RANK 7 IN QIS</span>
         </div>
 
         <h1 class="hero-title" id="heroTitle">KONDURI SUMIYONU</h1>
@@ -117,15 +126,17 @@
         </p>
 
         <div class="hero-meta-row">
-          <span class="match-text">99% Match</span>
-          <span>2026</span>
-          <span class="maturity-box">byteXL 6440</span>
-          <span>4 Projects</span>
-          <span class="hd-box">4K FULL-STACK</span>
+          <span class="match-text">byteXL Score 6440</span>
+          <span class="dot-sep">•</span>
+          <span>QIS College (GPA 7.1)</span>
+          <span class="dot-sep">•</span>
+          <span class="maturity-box">Diploma Grade 8</span>
+          <span class="dot-sep">•</span>
+          <span class="hd-box">REAL-WORLD BUILDS</span>
         </div>
 
         <p class="hero-overview" id="heroOverview">
-          Featuring <strong>AIoT Vertical Farming (AgriNeX)</strong> — multi-soil cultivation with AI, ML, and Image Processing — alongside Indoor Air Quality Monitoring, Arduino Radar Detection, and Pioneer Online fiber-optic engineering.
+          Hands-on ECE student building practical <strong>AIoT Vertical Farming (AgriNeX)</strong>, <strong>Indoor Air Quality Monitoring</strong>, and <strong>Arduino Radar Detection</strong> systems — backed by field experience as a Fiber-Optic Splicer/Technician at Pioneer Online and full-stack web delivery.
         </p>
 
         <div class="hero-cta-row">
@@ -136,10 +147,10 @@
             class="nf-btn play"
             id="heroPlayBtn"
           >
-            <span class="play-tri">▶</span> View Live AgriNeX
+            <span class="play-tri">▶</span> Live AgriNeX App
           </a>
           <button class="nf-btn info" id="heroInfoBtn">
-            <span class="info-icon">ⓘ</span> More Info &amp; Demo
+            <span class="info-icon">ⓘ</span> Project Details
           </button>
           <button class="nf-btn secondary" id="heroListBtn">+ My List</button>
         </div>
@@ -155,8 +166,8 @@
       <!-- Row 1: Top Projects -->
       <section class="carousel-section" id="row-projects">
         <div class="row-header">
-          <h2>Top Projects on SUMIFLIX</h2>
-          <span class="row-hint">Click any title for specs &amp; interactive simulator</span>
+          <h2>Featured Projects</h2>
+          <span class="row-hint">Select any title for real specs &amp; interactive preview</span>
         </div>
         <div class="carousel-wrap">
           <button class="scroll-arrow left" data-scroll="projectsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
@@ -165,10 +176,10 @@
         </div>
       </section>
 
-      <!-- Row 2: Skills & byteXL Verified -->
+      <!-- Row 2: Skills & Verified Stats -->
       <section class="carousel-section" id="row-skills">
         <div class="row-header">
-          <h2>Binge-Worthy Tech Stack &amp; Verified Skills</h2>
+          <h2>Core Skills &amp; byteXL Verified</h2>
           <div class="filter-pills" id="skillFilterPills"></div>
         </div>
         <div class="carousel-wrap">
@@ -181,9 +192,9 @@
       <!-- Row 3: Experience, Education & Certifications -->
       <section class="carousel-section" id="row-experience">
         <div class="row-header">
-          <h2>Seasons &amp; Episodes: Experience, Education &amp; Certs</h2>
+          <h2>Experience, Education &amp; Certifications</h2>
           <div class="filter-pills" id="expFilterPills">
-            <button class="pill active" data-exp-kind="All">All Seasons</button>
+            <button class="pill active" data-exp-kind="All">All</button>
             <button class="pill" data-exp-kind="Experience">Experience</button>
             <button class="pill" data-exp-kind="Education">Education</button>
             <button class="pill" data-exp-kind="Certification">Certifications</button>
@@ -196,11 +207,11 @@
         </div>
       </section>
 
-      <!-- Row 4: Award-Winning Originals -->
+      <!-- Row 4: Awards & Achievements -->
       <section class="carousel-section" id="row-awards">
         <div class="row-header">
-          <h2>Award-Winning Originals</h2>
-          <span class="row-hint">Hackathons &amp; Project Expos</span>
+          <h2>Competitions &amp; Awards</h2>
+          <span class="row-hint">Verified Prize Wins</span>
         </div>
         <div class="carousel-wrap">
           <button class="scroll-arrow left" data-scroll="awardsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
@@ -213,22 +224,29 @@
       <section class="carousel-section" id="row-mylist">
         <div class="row-header">
           <h2>My List</h2>
-          <span class="row-hint" id="myListHint">Click + My List on any project or skill to bookmark it in SQLite</span>
+          <span class="row-hint" id="myListHint">Bookmark projects, skills, or awards here (saved in SQLite)</span>
         </div>
         <div class="card-track" id="myListTrack"></div>
       </section>
 
-      <!-- Contact / Casting Call Section -->
+      <!-- Starring & Contact Section -->
       <section class="contact-section" id="contact-section">
         <div class="contact-grid">
           <div class="contact-info-panel">
-            <div class="n-series-tag">
-              <span class="n-mark">N</span>
-              <span>CASTING CALL &amp; COLLABORATION</span>
+            <div class="cast-spotlight">
+              <img src="/static/images/konduri-hero.jpg" alt="Konduri Sumiyonu" class="cast-photo" />
+              <div>
+                <div class="n-series-tag" style="margin-bottom:4px;">
+                  <span class="n-mark">N</span>
+                  <span>STARRING</span>
+                </div>
+                <h2>Konduri Sumiyonu</h2>
+                <p class="cast-role">ECE Student (QIS, 2028) • Ongole, Andhra Pradesh</p>
+              </div>
             </div>
-            <h2>Ready to cast Konduri on your next team?</h2>
+
             <p class="contact-desc" id="contactSummaryText">
-              Available for internships, Python full-stack builds, AIoT prototypes, and embedded systems projects.
+              Open to internships, Python full-stack projects, embedded hardware/IoT builds, and engineering collaborations.
             </p>
 
             <div class="direct-cards">
@@ -241,13 +259,13 @@
                 <span id="contactPhoneText">8008370274</span>
               </div>
               <div class="direct-item">
-                <span class="label">BYTEXL SCORE</span>
+                <span class="label">BYTEXL</span>
                 <span id="contactByteXlText">6440 • Rank 7 in QIS</span>
               </div>
             </div>
 
             <div class="social-links">
-              <a class="nf-btn small secondary" id="linkGithub" href="https://github.com/Ricky27333" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="nf-btn small red" id="linkGithub" href="https://github.com/Ricky27333" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="nf-btn small secondary" id="linkLinkedin" href="https://www.linkedin.com/in/sumiyon-konduri" target="_blank" rel="noopener">LinkedIn ↗</a>
               <a class="nf-btn small secondary" id="linkBytexl" href="https://app.bytexl.ai/@kondurisumiyonu" target="_blank" rel="noopener">byteXL ↗</a>
             </div>
@@ -282,10 +300,10 @@
             </div>
             <label class="field">
               <span>Message</span>
-              <textarea id="msgBody" rows="3" required minlength="5" placeholder="Tell Konduri about the role or project..."></textarea>
+              <textarea id="msgBody" rows="3" required minlength="5" placeholder="Write your message or opportunity details..."></textarea>
             </label>
             <div class="form-footer">
-              <button class="nf-btn play" type="submit">Send Message</button>
+              <button class="nf-btn red" type="submit">Send Message</button>
               <span class="form-feedback" id="formFeedback"></span>
             </div>
 
@@ -299,7 +317,7 @@
     </main>
 
     <footer class="site-footer">
-      <span>SUMIFLIX • Built with Python FastAPI + SQLite for Konduri Sumiyonu</span>
+      <span>SUMIFLIX • Konduri Sumiyonu • Python FastAPI + SQLite</span>
       <span class="status-dot-wrap"><span class="status-dot"></span><span id="backendHealthText">API Connected</span></span>
     </footer>
   </div>

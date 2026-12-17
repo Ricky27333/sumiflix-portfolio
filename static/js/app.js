@@ -1,5 +1,5 @@
 /**
- * SUMIFLIX — Netflix-themed Portfolio Engine
+ * SUMIFLIX — Full Red & Black Netflix-themed Portfolio Engine
  * Backed by Python FastAPI + SQLite (/api/catalog, /api/watchlist, /api/projects/{slug}/like, /api/messages).
  */
 (function () {
@@ -7,7 +7,6 @@
   const appShell = document.getElementById("appShell");
   const navbar = document.getElementById("navbar");
   const viewerLabel = document.getElementById("viewerLabel");
-  const miniAvatar = document.getElementById("miniAvatar");
   const heroViewerGreeting = document.getElementById("heroViewerGreeting");
   const myListBadge = document.getElementById("myListBadge");
   const searchBox = document.getElementById("searchBox");
@@ -29,13 +28,6 @@
   let activeExpKind = "All";
   let radarAnimFrame = null;
 
-  const PROFILE_COLORS = {
-    Recruiter: "#e50914",
-    "Tech Lead": "#0071eb",
-    Client: "#f59e0b",
-    Guest: "#16a34a",
-  };
-
   function escapeHtml(text) {
     const d = document.createElement("div");
     d.textContent = text ?? "";
@@ -45,7 +37,6 @@
   function setViewerProfile(role) {
     sessionStorage.setItem("sumiflix_profile", role);
     viewerLabel.textContent = role;
-    miniAvatar.style.background = PROFILE_COLORS[role] || "#e50914";
     heroViewerGreeting.innerHTML = `<span>FOR ${escapeHtml(role.toUpperCase())}S</span>`;
     const roleSelect = document.getElementById("roleContext");
     if (roleSelect && [...roleSelect.options].some((o) => o.value === role)) {
@@ -117,7 +108,7 @@
       <div class="card-body">
         <div class="card-title">${escapeHtml(proj.title)}</div>
         <div class="card-meta">
-          <span class="match-text">${proj.match_score}% Match</span>
+          <span class="match-text">${escapeHtml(proj.category)}</span>
           <span>${escapeHtml(proj.period)}</span>
         </div>
         <p class="card-desc">${escapeHtml(proj.summary)}</p>
@@ -125,9 +116,9 @@
           <div style="display:flex; gap:6px;">
             <button class="circle-btn" data-action="open" title="Inspect details">▶</button>
             <button class="circle-btn ${inList ? "active" : ""}" data-action="list" title="Toggle My List">${inList ? "✓" : "+"}</button>
-            <button class="circle-btn" data-action="like" title="Endorse project">👍 ${proj.likes_count}</button>
+            <button class="circle-btn" data-action="like" title="Endorse project">♥ ${proj.likes_count}</button>
           </div>
-          <span style="font-size:11px; color:#b3b3b3;">${escapeHtml(proj.category)}</span>
+          <span style="font-size:11px; color:#a6a6a6;">${proj.live_url ? "Live App" : "Specs"}</span>
         </div>
       </div>
     `;
@@ -202,14 +193,14 @@
         <div class="card-body">
           <div class="card-title">${escapeHtml(skill.name)}</div>
           <div class="card-meta">
-            <span class="match-text">Mastery ${skill.level}%</span>
-            <span>${escapeHtml(skill.category)}</span>
+            <span class="match-text">${escapeHtml(skill.category)}</span>
+            <span>${skill.level}%</span>
           </div>
           <div class="skill-meter"><div class="skill-meter-fill" style="width:${skill.level}%"></div></div>
           <p class="card-desc" style="margin-top:4px;">${escapeHtml(skill.description)}</p>
           <div class="card-actions-mini">
             <button class="circle-btn ${inList ? "active" : ""}" data-list-key="${key}" title="Toggle My List">${inList ? "✓" : "+"}</button>
-            <span style="font-size:11px; color:#b3b3b3;">Click for details</span>
+            <span style="font-size:11px; color:#a6a6a6;">View skill</span>
           </div>
         </div>
       `;
@@ -267,7 +258,7 @@
       card.innerHTML = `
         <div class="card-poster">
           ${window.sumiflixPosters.awardPosterSvg(aw)}
-          <span class="card-badge-top">🏆 ${escapeHtml(aw.rank_label)}</span>
+          <span class="card-badge-top">${escapeHtml(aw.rank_label)}</span>
         </div>
         <div class="card-body">
           <div class="card-title">${escapeHtml(aw.title)}</div>
@@ -277,7 +268,7 @@
           </div>
           <div class="card-actions-mini">
             <button class="circle-btn ${inList ? "active" : ""}" data-list-key="${key}" title="Toggle My List">${inList ? "✓" : "+"}</button>
-            <span style="font-size:11px; color:#b3b3b3;">Award Winner</span>
+            <span style="font-size:11px; color:#a6a6a6;">Award Winner</span>
           </div>
         </div>
       `;
@@ -298,7 +289,7 @@
     track.innerHTML = "";
 
     if (!watchlist.length) {
-      track.innerHTML = `<div class="empty-mylist">Your SUMIFLIX list is empty. Click <strong>+ My List</strong> on any project, skill, or award to bookmark it in SQLite.</div>`;
+      track.innerHTML = `<div class="empty-mylist">Your list is empty. Click <strong>+ My List</strong> on any project, skill, or award to bookmark it in SQLite.</div>`;
       return;
     }
 
@@ -317,10 +308,10 @@
             <div class="card-poster">${window.sumiflixPosters.skillPosterSvg(skill, id)}</div>
             <div class="card-body">
               <div class="card-title">${escapeHtml(skill.name)}</div>
-              <div class="card-meta"><span class="match-text">${skill.level}% Mastery</span><span>${escapeHtml(skill.category)}</span></div>
+              <div class="card-meta"><span class="match-text">${escapeHtml(skill.category)}</span><span>${skill.level}%</span></div>
               <div class="card-actions-mini">
                 <button class="circle-btn active" title="Remove from My List">✓</button>
-                <span style="font-size:11px; color:#b3b3b3;">Saved Skill</span>
+                <span style="font-size:11px; color:#a6a6a6;">Saved Skill</span>
               </div>
             </div>`;
           card.querySelector(".circle-btn").addEventListener("click", (e) => {
@@ -343,7 +334,7 @@
               <div class="card-meta"><span class="match-text">${escapeHtml(aw.rank_label)}</span></div>
               <div class="card-actions-mini">
                 <button class="circle-btn active" title="Remove from My List">✓</button>
-                <span style="font-size:11px; color:#b3b3b3;">Saved Award</span>
+                <span style="font-size:11px; color:#a6a6a6;">Saved Award</span>
               </div>
             </div>`;
           card.querySelector(".circle-btn").addEventListener("click", (e) => {
@@ -370,14 +361,15 @@
     detailModalOverlay.classList.remove("hidden");
 
     detailModalBody.innerHTML = `
-      <div class="modal-hero" style="background: linear-gradient(to top, #181818 6%, rgba(24,24,24,0.45) 60%, ${proj.theme_color}55 100%);">
+      <div class="modal-hero">
         <div class="n-series-tag"><span class="n-mark">N</span><span>${escapeHtml(proj.duration_label.toUpperCase())}</span></div>
         <h2 class="hero-title" style="font-size:44px;">${escapeHtml(proj.title)}</h2>
         <div class="hero-meta-row">
-          <span class="match-text">${proj.match_score}% Match</span>
+          <span class="match-text">${escapeHtml(proj.category)}</span>
+          <span class="dot-sep">•</span>
           <span>${escapeHtml(proj.period)}</span>
+          <span class="dot-sep">•</span>
           <span class="maturity-box">${escapeHtml(proj.badge)}</span>
-          <span>${escapeHtml(proj.category)}</span>
         </div>
         <div class="hero-cta-row">
           ${
@@ -386,7 +378,7 @@
               : ""
           }
           <button class="nf-btn secondary" id="modalToggleListBtn">${inList ? "✓ In My List" : "+ My List"}</button>
-          <button class="nf-btn secondary" id="modalLikeBtn">👍 Endorse (<span id="modalLikeCount">${proj.likes_count}</span>)</button>
+          <button class="nf-btn secondary" id="modalLikeBtn">♥ Endorse (<span id="modalLikeCount">${proj.likes_count}</span>)</button>
         </div>
       </div>
 
@@ -433,7 +425,7 @@
       let autoPump = true;
       mountEl.innerHTML = `
         <div class="sim-box">
-          <strong>Interactive Telemetry Preview — Multi-Soil Vertical Pole</strong>
+          <strong>Vertical Pole Telemetry Concept Preview</strong>
           <div class="sim-controls">
             <button class="pill active" data-tier="Top Pole">Top Pole</button>
             <button class="pill" data-tier="Mid Pole">Mid Pole</button>
@@ -441,9 +433,9 @@
             <button class="nf-btn small red" id="simPumpBtn">Auto-Irrigation: ON</button>
           </div>
           <div class="sim-readout">
-            <div class="sim-metric"><div class="k">Active Soil Zone</div><div class="v" id="simTierVal">Top Pole</div></div>
-            <div class="sim-metric"><div class="k">Soil Moisture</div><div class="v" id="simMoistVal">72%</div></div>
-            <div class="sim-metric"><div class="k">ML Crop Health</div><div class="v" id="simHealthVal">98% Optimal</div></div>
+            <div class="sim-metric"><div class="k">Soil Tier</div><div class="v" id="simTierVal">Top Pole</div></div>
+            <div class="sim-metric"><div class="k">Simulated Moisture</div><div class="v" id="simMoistVal">72%</div></div>
+            <div class="sim-metric"><div class="k">Crop Status</div><div class="v" id="simHealthVal">Optimal</div></div>
           </div>
         </div>`;
       const refresh = () => {
@@ -451,7 +443,9 @@
         const moist = autoPump ? base : base - 18;
         document.getElementById("simTierVal").textContent = tier;
         document.getElementById("simMoistVal").textContent = `${moist}%`;
-        document.getElementById("simHealthVal").textContent = moist >= 55 ? "98% Optimal" : "Needs Water";
+        const hEl = document.getElementById("simHealthVal");
+        hEl.textContent = moist >= 55 ? "Optimal" : "Irrigation Needed";
+        hEl.style.color = moist >= 55 ? "#ffffff" : "#ff1f2c";
       };
       mountEl.querySelectorAll("[data-tier]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -469,8 +463,8 @@
     } else if (proj.slug === "arduino-radar-detection") {
       mountEl.innerHTML = `
         <div class="sim-box">
-          <strong>Interactive Arduino Radar Sweep — Move mouse or click to place obstacle</strong>
-          <canvas id="radarSimCanvas" width="460" height="190" style="width:100%; max-width:460px; background:#051914; border-radius:4px; border:1px solid #10b981;"></canvas>
+          <strong>Arduino Radar Sweep Preview — Move cursor over scope to place target</strong>
+          <canvas id="radarSimCanvas" width="460" height="190" style="width:100%; max-width:460px; background:#050505; border-radius:4px; border:1px solid #e50914;"></canvas>
           <div class="sim-readout">
             <div class="sim-metric"><div class="k">Servo Angle</div><div class="v" id="radAngle">45°</div></div>
             <div class="sim-metric"><div class="k">Target Distance</div><div class="v" id="radDist">34 cm</div></div>
@@ -491,10 +485,10 @@
         sweep = (sweep + 0.03) % Math.PI;
         const cx = rCanvas.width / 2;
         const cy = rCanvas.height - 16;
-        rCtx.fillStyle = "rgba(5, 25, 20, 0.28)";
+        rCtx.fillStyle = "rgba(5, 5, 5, 0.28)";
         rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
 
-        rCtx.strokeStyle = "rgba(16, 185, 129, 0.4)";
+        rCtx.strokeStyle = "rgba(229, 9, 20, 0.4)";
         [55, 105, 155].forEach((rad) => {
           rCtx.beginPath();
           rCtx.arc(cx, cy, rad, Math.PI, Math.PI * 2);
@@ -503,14 +497,14 @@
 
         const sx = cx + Math.cos(Math.PI + sweep) * 165;
         const sy = cy + Math.sin(Math.PI + sweep) * 165;
-        rCtx.strokeStyle = "#34d399";
-        rCtx.lineWidth = 2;
+        rCtx.strokeStyle = "#e50914";
+        rCtx.lineWidth = 2.2;
         rCtx.beginPath();
         rCtx.moveTo(cx, cy);
         rCtx.lineTo(sx, sy);
         rCtx.stroke();
 
-        rCtx.fillStyle = "#ef4444";
+        rCtx.fillStyle = "#ffffff";
         rCtx.beginPath();
         rCtx.arc(target.x, target.y, 5, 0, Math.PI * 2);
         rCtx.fill();
@@ -531,15 +525,15 @@
     } else if (proj.slug === "indoor-air-quality-monitoring") {
       mountEl.innerHTML = `
         <div class="sim-box">
-          <strong>Interactive Indoor Air Quality Sensor Tester</strong>
+          <strong>Indoor Air Quality Threshold Preview</strong>
           <div class="sim-controls">
-            <button class="pill active" data-aqi="38">Fresh Room (38)</button>
-            <button class="pill" data-aqi="95">Moderate (95)</button>
-            <button class="pill" data-aqi="175">Alert Threshold (175)</button>
+            <button class="pill active" data-aqi="38">Normal (38)</button>
+            <button class="pill" data-aqi="95">Elevated (95)</button>
+            <button class="pill" data-aqi="175">Alert (175)</button>
           </div>
           <div class="sim-readout">
-            <div class="sim-metric"><div class="k">AQI Index</div><div class="v" id="aqiVal">38</div></div>
-            <div class="sim-metric"><div class="k">Status LED</div><div class="v" id="aqiState">SAFE • GREEN</div></div>
+            <div class="sim-metric"><div class="k">Air Quality Index</div><div class="v" id="aqiVal">38</div></div>
+            <div class="sim-metric"><div class="k">Threshold State</div><div class="v" id="aqiState">NORMAL</div></div>
           </div>
         </div>`;
       mountEl.querySelectorAll("[data-aqi]").forEach((btn) => {
@@ -550,14 +544,14 @@
           document.getElementById("aqiVal").textContent = String(v);
           const st = document.getElementById("aqiState");
           if (v < 60) {
-            st.textContent = "SAFE • GREEN";
-            st.style.color = "#46d369";
+            st.textContent = "NORMAL";
+            st.style.color = "#ffffff";
           } else if (v < 130) {
-            st.textContent = "MODERATE • AMBER";
-            st.style.color = "#fbbf24";
+            st.textContent = "ELEVATED";
+            st.style.color = "#d4d4d4";
           } else {
             st.textContent = "ALERT • VENTILATE";
-            st.style.color = "#fb7185";
+            st.style.color = "#ff1f2c";
           }
         });
       });
@@ -568,16 +562,16 @@
     detailModalOverlay.classList.remove("hidden");
     detailModalBody.innerHTML = `
       <div class="modal-hero">
-        <div class="n-series-tag"><span class="n-mark">N</span><span>SKILL PROFILE • ${escapeHtml(skill.category.toUpperCase())}</span></div>
+        <div class="n-series-tag"><span class="n-mark">N</span><span>SKILL • ${escapeHtml(skill.category.toUpperCase())}</span></div>
         <h2 class="hero-title" style="font-size:44px;">${escapeHtml(skill.name)}</h2>
         <div class="hero-meta-row">
-          <span class="match-text">${skill.level}% Mastery</span>
+          <span class="match-text">${skill.level}% Focus</span>
           ${skill.verified_on ? `<span class="maturity-box">✓ ${escapeHtml(skill.verified_on)}</span>` : ""}
         </div>
       </div>
       <div class="modal-inner">
         <p style="font-size:16px;">${escapeHtml(skill.description)}</p>
-        <div class="skill-meter" style="height:10px;"><div class="skill-meter-fill" style="width:${skill.level}%"></div></div>
+        <div class="skill-meter" style="height:8px;"><div class="skill-meter-fill" style="width:${skill.level}%"></div></div>
       </div>`;
   }
 
@@ -589,8 +583,11 @@
         <h2 class="hero-title" style="font-size:40px;">${escapeHtml(exp.title)}</h2>
         <div class="hero-meta-row">
           <span class="match-text">${escapeHtml(exp.organization)}</span>
+          <span class="dot-sep">•</span>
           <span>${escapeHtml(exp.period)}</span>
+          <span class="dot-sep">•</span>
           <span class="maturity-box">${escapeHtml(exp.badge)}</span>
+          <span class="dot-sep">•</span>
           <span>${escapeHtml(exp.location)}</span>
         </div>
       </div>
@@ -610,15 +607,22 @@
     detailModalOverlay.classList.remove("hidden");
     detailModalBody.innerHTML = `
       <div class="modal-hero">
-        <div class="n-series-tag"><span class="n-mark">N</span><span>QUICK RESUME DOSSIER</span></div>
-        <h2 class="hero-title" style="font-size:44px;">${escapeHtml(p.name)}</h2>
+        <div class="cast-spotlight" style="margin-bottom:12px;">
+          <img src="/static/images/konduri-hero.jpg" alt="${escapeHtml(p.name)}" class="cast-photo" />
+          <div>
+            <div class="n-series-tag" style="margin-bottom:4px;"><span class="n-mark">N</span><span>RESUME DOSSIER</span></div>
+            <h2 class="hero-title" style="font-size:40px; margin-bottom:2px;">${escapeHtml(p.name)}</h2>
+          </div>
+        </div>
         <div class="hero-meta-row">
           <span class="match-text">${escapeHtml(p.bytexl_rank)} • Score ${p.bytexl_score}</span>
+          <span class="dot-sep">•</span>
           <span>${escapeHtml(p.email)}</span>
+          <span class="dot-sep">•</span>
           <span>${escapeHtml(p.phone)}</span>
         </div>
         <div class="hero-cta-row">
-          <a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="nf-btn play small">GitHub ↗</a>
+          <a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="nf-btn red small">GitHub ↗</a>
           <a href="${escapeHtml(p.linkedin_url)}" target="_blank" rel="noopener" class="nf-btn secondary small">LinkedIn ↗</a>
           <a href="${escapeHtml(p.bytexl_url)}" target="_blank" rel="noopener" class="nf-btn secondary small">byteXL ↗</a>
         </div>
@@ -634,7 +638,7 @@
               <div class="ep-num">${idx + 1}</div>
               <div>
                 <strong>${escapeHtml(pr.title)}</strong> (${escapeHtml(pr.period)})
-                ${pr.live_url ? `— <a style="color:#46d369" href="${escapeHtml(pr.live_url)}" target="_blank" rel="noopener">${escapeHtml(pr.live_url)}</a>` : ""}
+                ${pr.live_url ? `— <a style="color:#ff1f2c" href="${escapeHtml(pr.live_url)}" target="_blank" rel="noopener">${escapeHtml(pr.live_url)}</a>` : ""}
                 <div style="color:#b3b3b3; font-size:14px;">${escapeHtml(pr.summary)}</div>
               </div>
             </div>`
@@ -655,7 +659,7 @@
         </div>
         <h3>Achievements</h3>
         <div class="tech-badges">
-          ${catalog.awards.map((a) => `<span class="tech-badge">🏆 ${escapeHtml(a.title)} — ${escapeHtml(a.event_name)}</span>`).join("")}
+          ${catalog.awards.map((a) => `<span class="tech-badge">${escapeHtml(a.title)} — ${escapeHtml(a.event_name)}</span>`).join("")}
         </div>
       </div>`;
   }
@@ -685,7 +689,7 @@
           <div class="card-poster">${window.sumiflixPosters.skillPosterSvg(s, idx)}</div>
           <div class="card-body">
             <div class="card-title">${escapeHtml(s.name)}</div>
-            <div class="card-meta"><span class="match-text">${s.level}%</span><span>${escapeHtml(s.category)}</span></div>
+            <div class="card-meta"><span class="match-text">${escapeHtml(s.category)}</span><span>${s.level}%</span></div>
             <p class="card-desc">${escapeHtml(s.description)}</p>
           </div>`;
         card.addEventListener("click", () => openSkillModal(s));
@@ -723,14 +727,14 @@
       if (!res.ok) return;
       const items = await res.json();
       if (!items.length) {
-        container.innerHTML = `<div class="note-item">No inquiries yet. Send the first message above!</div>`;
+        container.innerHTML = `<div class="note-item">No inquiries yet. Send the first message above.</div>`;
         return;
       }
       container.innerHTML = items
         .map(
           (m) => `
         <div class="note-item">
-          <strong>${escapeHtml(m.subject)}</strong> • <span style="color:#b3b3b3">${escapeHtml(m.sender_name)} (${escapeHtml(m.role_context)})</span>
+          <strong>${escapeHtml(m.subject)}</strong> • <span style="color:#a6a6a6">${escapeHtml(m.sender_name)} (${escapeHtml(m.role_context)})</span>
           <div style="color:#d4d4d4; margin-top:2px;">${escapeHtml(m.body)}</div>
         </div>`
         )
@@ -824,7 +828,7 @@
         throw new Error(err.detail?.[0]?.msg || err.detail || "Could not send message.");
       }
       feedback.className = "form-feedback ok";
-      feedback.textContent = "Inquiry saved!";
+      feedback.textContent = "Inquiry saved.";
       e.target.reset();
       await refreshMessages();
     } catch (err) {
