@@ -98,8 +98,17 @@ def test_health_and_catalog(client: TestClient):
     assert cat.status_code == 200
     data = cat.json()
     assert data["profile"]["name"] == "Konduri Sumiyonu"
-    assert data["profile"]["bytexl_score"] == 6440
+    assert "rickt2733@gmail.com" in data["profile"]["email"]
+    assert "sumiyonukonduri@gmail.com" in data["profile"]["email"]
+    assert "25495a0420@qiscet.edu.in" not in data["profile"]["email"]
+    assert (
+        data["profile"]["hackerrank_url"]
+        == "https://www.hackerrank.com/profile/ricky27333"
+    )
+    assert "bytexl_score" not in data["profile"]
+    assert "bytexl_rank" not in data["profile"]
     assert len(data["projects"]) == 4
+    assert all(p["slug"] != "arduino-radar-detection" for p in data["projects"])
     assert len(data["skills"]) == 8
     assert len(data["experiences"]) == 6
     assert len(data["awards"]) == 4
@@ -108,8 +117,37 @@ def test_health_and_catalog(client: TestClient):
     assert agrinex.status_code == 200
     assert agrinex.json()["live_url"] == "https://agrinex.vercel.app/"
 
+    skin_ml = client.get("/api/projects/skin-cancer-detection")
+    assert skin_ml.status_code == 200
+    assert (
+        skin_ml.json()["live_url"]
+        == "https://huggingface.co/spaces/sumiyon/SkinCancerDetection123456789"
+    )
+
+    anchor_cafe = client.get("/api/projects/freelance-cafe-website")
+    assert anchor_cafe.status_code == 200
+    assert anchor_cafe.json()["live_url"] == "https://anchor-cafe-google-one.onrender.com/"
+
+    removed = client.get("/api/projects/arduino-radar-detection")
+    assert removed.status_code == 404
+
     missing = client.get("/api/projects/unknown-show")
     assert missing.status_code == 404
+
+
+def test_seeding_is_idempotent_with_no_duplicates(client: TestClient):
+    from app.seed import seed_database
+
+    seed_database()
+    seed_database()
+
+    data = client.get("/api/catalog").json()
+    assert len(data["projects"]) == 4
+    assert len(data["skills"]) == 8
+    assert len(data["experiences"]) == 6
+    assert len(data["awards"]) == 4
+    skill_names = [s["name"] for s in data["skills"]]
+    assert len(skill_names) == len(set(skill_names))
 
 
 def test_watchlist_toggle_and_project_likes(client: TestClient):

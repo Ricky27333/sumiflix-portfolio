@@ -48,19 +48,24 @@
           <text x="16" y="162" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="13">INDOOR AIR QUALITY MONITOR</text>
         </svg>`;
     }
-    if (proj.slug === "arduino-radar-detection") {
+    if (proj.slug === "skin-cancer-detection") {
       return `
         <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
-          <rect width="320" height="180" fill="#080808"/>
-          <g transform="translate(160,136)">
-            <path d="M-110 0 A110 110 0 0 1 110 0" fill="none" stroke="#e50914" stroke-width="1.8" opacity="0.4"/>
-            <path d="M-75 0 A75 75 0 0 1 75 0" fill="none" stroke="#e50914" stroke-width="1.8" opacity="0.55"/>
-            <path d="M-40 0 A40 40 0 0 1 40 0" fill="none" stroke="#e50914" stroke-width="1.8" opacity="0.75"/>
-            <line x1="0" y1="0" x2="68" y2="-72" stroke="#ff1f2c" stroke-width="3"/>
-            <circle cx="54" cy="-58" r="5.5" fill="#ffffff"/>
-          </g>
+          <defs>
+            <linearGradient id="bgSkin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2b0408"/>
+              <stop offset="100%" stop-color="#050505"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bgSkin)"/>
+          <circle cx="160" cy="84" r="44" fill="none" stroke="#e50914" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="84" r="24" fill="#e50914" opacity="0.22" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="104" y1="84" x2="216" y2="84" stroke="#e50914" stroke-width="1.5" opacity="0.7"/>
+          <line x1="160" y1="28" x2="160" y2="140" stroke="#e50914" stroke-width="1.5" opacity="0.7"/>
+          <rect x="20" y="24" width="84" height="22" rx="4" fill="#0d0d0d" stroke="#e50914" stroke-width="1.5"/>
+          <text x="62" y="39" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="10">ML VISION</text>
           ${netflixCornerMark()}
-          <text x="16" y="162" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="13">ARDUINO RADAR DETECTION</text>
+          <text x="16" y="162" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="13">SKIN CANCER DETECTION • ML</text>
         </svg>`;
     }
     return `
@@ -76,7 +81,7 @@
         <path d="M190 68 C208 68 208 96 190 96" fill="none" stroke="#e50914" stroke-width="4"/>
         <path d="M136 42 Q141 28 136 20 M156 42 Q161 28 156 20" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.75"/>
         ${netflixCornerMark()}
-        <text x="16" y="162" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="13">FREELANCE CAFE WEBSITE</text>
+        <text x="16" y="162" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="13">ANCHOR CAFE • WEB APP</text>
       </svg>`;
   }
 
@@ -86,11 +91,11 @@
       <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
         <rect width="320" height="180" fill="${shade}"/>
         <circle cx="270" cy="36" r="82" fill="#e50914" opacity="0.18"/>
-        <rect x="16" y="22" width="124" height="22" rx="3" fill="#e50914"/>
-        <text x="24" y="37" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="10">${skill.category.toUpperCase()}</text>
         ${netflixCornerMark()}
-        <text x="18" y="96" fill="#ffffff" font-family="Bebas Neue,Impact,sans-serif" font-size="34" letter-spacing="1">${skill.name.slice(0, 20)}</text>
-        <text x="18" y="124" fill="#b3b3b3" font-family="Inter,sans-serif" font-size="13">${skill.tagline}</text>
+        <text x="18" y="90" fill="#ffffff" font-family="Bebas Neue,Impact,sans-serif" font-size="34" letter-spacing="1">${skill.name.slice(0, 20)}</text>
+        <text x="18" y="118" fill="#b3b3b3" font-family="Inter,sans-serif" font-size="13">${skill.tagline}</text>
+        <rect x="18" y="136" width="128" height="20" rx="3" fill="#e50914"/>
+        <text x="26" y="150" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="10">${skill.category.toUpperCase()}</text>
       </svg>`;
   }
 
@@ -105,12 +110,12 @@
           </linearGradient>
         </defs>
         <rect width="320" height="180" fill="url(#expG${exp.id})"/>
-        <rect x="18" y="22" width="106" height="22" rx="3" fill="#e50914"/>
-        <text x="26" y="37" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="10">${exp.kind.toUpperCase()}</text>
         ${netflixCornerMark()}
-        <text x="18" y="88" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="17">${exp.organization.slice(0, 28)}</text>
-        <text x="18" y="114" fill="#d4d4d4" font-family="Inter,sans-serif" font-size="13">${exp.period}</text>
-        <text x="18" y="152" fill="#999999" font-family="Inter,sans-serif" font-size="12">${exp.location}</text>
+        <text x="18" y="82" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="17">${exp.organization.slice(0, 28)}</text>
+        <text x="18" y="108" fill="#d4d4d4" font-family="Inter,sans-serif" font-size="13">${exp.period}</text>
+        <rect x="18" y="132" width="106" height="20" rx="3" fill="#e50914"/>
+        <text x="26" y="146" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="10">${exp.kind.toUpperCase()}</text>
+        <text x="134" y="146" fill="#999999" font-family="Inter,sans-serif" font-size="12">${exp.location}</text>
       </svg>`;
   }
 

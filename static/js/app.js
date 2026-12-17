@@ -76,7 +76,7 @@
         myListBadge.textContent = String(watchlist.length);
         renderAllRows();
       }
-    } catch (_err) {}
+    } catch (_err) { }
   }
 
   async function likeProject(slug) {
@@ -91,7 +91,7 @@
         renderProjectsRow();
         return updated.likes_count;
       }
-    } catch (_err) {}
+    } catch (_err) { }
     return null;
   }
 
@@ -372,11 +372,10 @@
           <span class="maturity-box">${escapeHtml(proj.badge)}</span>
         </div>
         <div class="hero-cta-row">
-          ${
-            proj.live_url
-              ? `<a href="${escapeHtml(proj.live_url)}" target="_blank" rel="noopener" class="nf-btn play">▶ Open Live App ↗</a>`
-              : ""
-          }
+          ${proj.live_url
+        ? `<a href="${escapeHtml(proj.live_url)}" target="_blank" rel="noopener" class="nf-btn play">▶ Open Live App ↗</a>`
+        : ""
+      }
           <button class="nf-btn secondary" id="modalToggleListBtn">${inList ? "✓ In My List" : "+ My List"}</button>
           <button class="nf-btn secondary" id="modalLikeBtn">♥ Endorse (<span id="modalLikeCount">${proj.likes_count}</span>)</button>
         </div>
@@ -389,14 +388,14 @@
         </div>
         <div class="episode-list">
           ${proj.highlights
-            .map(
-              (h, idx) => `
+        .map(
+          (h, idx) => `
             <div class="episode-item">
               <div class="ep-num">${idx + 1}</div>
               <div>${escapeHtml(h)}</div>
             </div>`
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
         <div id="projectInteractiveMount"></div>
       </div>
@@ -460,68 +459,6 @@
         e.currentTarget.textContent = `Auto-Irrigation: ${autoPump ? "ON" : "OFF"}`;
         refresh();
       });
-    } else if (proj.slug === "arduino-radar-detection") {
-      mountEl.innerHTML = `
-        <div class="sim-box">
-          <strong>Arduino Radar Sweep Preview — Move cursor over scope to place target</strong>
-          <canvas id="radarSimCanvas" width="460" height="190" style="width:100%; max-width:460px; background:#050505; border-radius:4px; border:1px solid #e50914;"></canvas>
-          <div class="sim-readout">
-            <div class="sim-metric"><div class="k">Servo Angle</div><div class="v" id="radAngle">45°</div></div>
-            <div class="sim-metric"><div class="k">Target Distance</div><div class="v" id="radDist">34 cm</div></div>
-          </div>
-        </div>`;
-      const rCanvas = document.getElementById("radarSimCanvas");
-      const rCtx = rCanvas.getContext("2d");
-      let target = { x: 310, y: 80 };
-      let sweep = 0;
-
-      rCanvas.addEventListener("mousemove", (e) => {
-        const rect = rCanvas.getBoundingClientRect();
-        target.x = ((e.clientX - rect.left) / rect.width) * rCanvas.width;
-        target.y = ((e.clientY - rect.top) / rect.height) * rCanvas.height;
-      });
-
-      function drawRadar() {
-        sweep = (sweep + 0.03) % Math.PI;
-        const cx = rCanvas.width / 2;
-        const cy = rCanvas.height - 16;
-        rCtx.fillStyle = "rgba(5, 5, 5, 0.28)";
-        rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
-
-        rCtx.strokeStyle = "rgba(229, 9, 20, 0.4)";
-        [55, 105, 155].forEach((rad) => {
-          rCtx.beginPath();
-          rCtx.arc(cx, cy, rad, Math.PI, Math.PI * 2);
-          rCtx.stroke();
-        });
-
-        const sx = cx + Math.cos(Math.PI + sweep) * 165;
-        const sy = cy + Math.sin(Math.PI + sweep) * 165;
-        rCtx.strokeStyle = "#e50914";
-        rCtx.lineWidth = 2.2;
-        rCtx.beginPath();
-        rCtx.moveTo(cx, cy);
-        rCtx.lineTo(sx, sy);
-        rCtx.stroke();
-
-        rCtx.fillStyle = "#ffffff";
-        rCtx.beginPath();
-        rCtx.arc(target.x, target.y, 5, 0, Math.PI * 2);
-        rCtx.fill();
-
-        const dx = target.x - cx;
-        const dy = Math.max(4, cy - target.y);
-        const angleDeg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
-        const distCm = Math.min(100, Math.max(4, Math.round(Math.hypot(dx, dy) / 2)));
-        const angleEl = document.getElementById("radAngle");
-        const distEl = document.getElementById("radDist");
-        if (angleEl && distEl) {
-          angleEl.textContent = `${angleDeg}°`;
-          distEl.textContent = `${distCm} cm`;
-        }
-        radarAnimFrame = requestAnimationFrame(drawRadar);
-      }
-      radarAnimFrame = requestAnimationFrame(drawRadar);
     } else if (proj.slug === "indoor-air-quality-monitoring") {
       mountEl.innerHTML = `
         <div class="sim-box">
@@ -595,8 +532,8 @@
         <p style="font-size:16px;">${escapeHtml(exp.description)}</p>
         <div class="episode-list">
           ${exp.highlights
-            .map((h, i) => `<div class="episode-item"><div class="ep-num">${i + 1}</div><div>${escapeHtml(h)}</div></div>`)
-            .join("")}
+        .map((h, i) => `<div class="episode-item"><div class="ep-num">${i + 1}</div><div>${escapeHtml(h)}</div></div>`)
+        .join("")}
         </div>
       </div>`;
   }
@@ -615,9 +552,9 @@
           </div>
         </div>
         <div class="hero-meta-row">
-          <span class="match-text">${escapeHtml(p.bytexl_rank)} • Score ${p.bytexl_score}</span>
+          <span class="match-text">QIS College of Engineering &amp; Technology (ECE 2028)</span>
           <span class="dot-sep">•</span>
-          <span>${escapeHtml(p.email)}</span>
+          <span>${p.email.split(",").map((em) => `<a style="color:#ffffff;text-decoration:none;" href="mailto:${escapeHtml(em.trim())}">${escapeHtml(em.trim())}</a>`).join(" • ")}</span>
           <span class="dot-sep">•</span>
           <span>${escapeHtml(p.phone)}</span>
         </div>
@@ -625,6 +562,7 @@
           <a href="${escapeHtml(p.github_url)}" target="_blank" rel="noopener" class="nf-btn red small">GitHub ↗</a>
           <a href="${escapeHtml(p.linkedin_url)}" target="_blank" rel="noopener" class="nf-btn secondary small">LinkedIn ↗</a>
           <a href="${escapeHtml(p.bytexl_url)}" target="_blank" rel="noopener" class="nf-btn secondary small">byteXL ↗</a>
+          <a href="${escapeHtml(p.hackerrank_url)}" target="_blank" rel="noopener" class="nf-btn secondary small">HackerRank ↗</a>
         </div>
       </div>
       <div class="modal-inner">
@@ -632,8 +570,8 @@
         <h3>Projects</h3>
         <div class="episode-list">
           ${catalog.projects
-            .map(
-              (pr, idx) => `
+        .map(
+          (pr, idx) => `
             <div class="episode-item">
               <div class="ep-num">${idx + 1}</div>
               <div>
@@ -642,20 +580,20 @@
                 <div style="color:#b3b3b3; font-size:14px;">${escapeHtml(pr.summary)}</div>
               </div>
             </div>`
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
         <h3>Experience, Education &amp; Certifications</h3>
         <div class="episode-list">
           ${catalog.experiences
-            .map(
-              (ex, idx) => `
+        .map(
+          (ex, idx) => `
             <div class="episode-item">
               <div class="ep-num">${idx + 1}</div>
               <div><strong>${escapeHtml(ex.title)}</strong> — ${escapeHtml(ex.organization)} (${escapeHtml(ex.period)})</div>
             </div>`
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
         <h3>Achievements</h3>
         <div class="tech-badges">
@@ -739,7 +677,7 @@
         </div>`
         )
         .join("");
-    } catch (_err) {}
+    } catch (_err) { }
   }
 
   // Event Hooks
@@ -851,10 +789,17 @@
         catalog = await catRes.json();
         document.getElementById("heroTitle").textContent = catalog.profile.name.toUpperCase();
         document.getElementById("heroSubline").textContent = catalog.profile.headline;
-        document.getElementById("contactEmailLink").textContent = catalog.profile.email;
-        document.getElementById("contactEmailLink").href = `mailto:${catalog.profile.email}`;
+        const emailGroup = document.getElementById("contactEmailGroup");
+        if (emailGroup) {
+          emailGroup.innerHTML = catalog.profile.email
+            .split(",")
+            .map((em) => em.trim())
+            .filter(Boolean)
+            .map((em) => `<a href="mailto:${escapeHtml(em)}">${escapeHtml(em)}</a>`)
+            .join("");
+        }
         document.getElementById("contactPhoneText").textContent = catalog.profile.phone;
-        document.getElementById("contactByteXlText").textContent = `${catalog.profile.bytexl_score} • ${catalog.profile.bytexl_rank}`;
+        document.getElementById("linkHackerrank").href = catalog.profile.hackerrank_url;
         document.getElementById("backendHealthText").textContent = "FastAPI + SQLite Online";
       }
       if (wlRes.ok) {

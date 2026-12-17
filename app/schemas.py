@@ -12,11 +12,10 @@ class ProfileOut(BaseModel):
     email: str
     phone: str
     summary: str
-    bytexl_score: int
-    bytexl_rank: str
     github_url: str
     linkedin_url: str
     bytexl_url: str
+    hackerrank_url: str
 
 
 class ProjectOut(BaseModel):

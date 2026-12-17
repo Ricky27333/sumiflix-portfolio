@@ -110,11 +110,10 @@ def get_catalog() -> CatalogOut:
         email=profile_row["email"],
         phone=profile_row["phone"],
         summary=profile_row["summary"],
-        bytexl_score=profile_row["bytexl_score"],
-        bytexl_rank=profile_row["bytexl_rank"],
         github_url=profile_row["github_url"],
         linkedin_url=profile_row["linkedin_url"],
         bytexl_url=profile_row["bytexl_url"],
+        hackerrank_url=profile_row["hackerrank_url"],
     )
 
     return CatalogOut(

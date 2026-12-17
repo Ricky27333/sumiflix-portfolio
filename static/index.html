@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUMIFLIX — Konduri Sumiyonu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
+
 <body>
   <!-- Netflix "Who's Watching?" Profile Gate -->
   <section class="profile-gate" id="profileGate" aria-label="Choose Viewer Profile">
@@ -74,12 +74,8 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Projects, Python, IoT, QIS..."
-            aria-label="Search portfolio items"
-          />
+          <input type="search" id="searchInput" placeholder="Projects, Python, IoT, QIS..."
+            aria-label="Search portfolio items" />
         </div>
 
         <button class="nf-btn small outline" id="openResumeBtn">Resume Dossier</button>
@@ -103,12 +99,7 @@
     <!-- Cinematic Full Red & Black Hero Billboard -->
     <section class="hero" id="hero">
       <div class="hero-media">
-        <img
-          src="/static/images/konduri-hero.jpg"
-          alt="Konduri Sumiyonu"
-          class="hero-photo"
-          id="heroPhoto"
-        />
+        <img src="/static/images/konduri-hero.jpg" alt="Konduri Sumiyonu" class="hero-photo" id="heroPhoto" />
         <div class="hero-red-glow"></div>
         <div class="hero-vignette"></div>
       </div>
@@ -117,7 +108,7 @@
         <div class="n-series-tag">
           <span class="n-mark">N</span>
           <span>ORIGINAL PORTFOLIO</span>
-          <span class="top10-pill">BYTEXL RANK 7 IN QIS</span>
+          <span class="top10-pill">QIS COLLEGE • ECE 2028</span>
         </div>
 
         <h1 class="hero-title" id="heroTitle">KONDURI SUMIYONU</h1>
@@ -126,7 +117,7 @@
         </p>
 
         <div class="hero-meta-row">
-          <span class="match-text">byteXL Score 6440</span>
+          <span class="match-text">ECE &amp; Full-Stack</span>
           <span class="dot-sep">•</span>
           <span>QIS College (GPA 7.1)</span>
           <span class="dot-sep">•</span>
@@ -136,17 +127,13 @@
         </div>
 
         <p class="hero-overview" id="heroOverview">
-          Hands-on ECE student building practical <strong>AIoT Vertical Farming (AgriNeX)</strong>, <strong>Indoor Air Quality Monitoring</strong>, and <strong>Arduino Radar Detection</strong> systems — backed by field experience as a Fiber-Optic Splicer/Technician at Pioneer Online and full-stack web delivery.
+          Hands-on ECE student building practical <strong>AIoT Vertical Farming (AgriNeX)</strong>, <strong>Skin Cancer
+            Detection (ML)</strong>, <strong>Indoor Air Quality Monitoring</strong>, and <strong>Anchor Cafe</strong>
+          web systems — backed by field experience as a Fiber-Optic Splicer/Technician at Pioneer Online.
         </p>
 
         <div class="hero-cta-row">
-          <a
-            href="https://agrinex.vercel.app/"
-            target="_blank"
-            rel="noopener"
-            class="nf-btn play"
-            id="heroPlayBtn"
-          >
+          <a href="https://agrinex.vercel.app/" target="_blank" rel="noopener" class="nf-btn play" id="heroPlayBtn">
             <span class="play-tri">▶</span> Live AgriNeX App
           </a>
           <button class="nf-btn info" id="heroInfoBtn">
@@ -170,9 +157,11 @@
           <span class="row-hint">Select any title for real specs &amp; interactive preview</span>
         </div>
         <div class="carousel-wrap">
-          <button class="scroll-arrow left" data-scroll="projectsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <button class="scroll-arrow left" data-scroll="projectsTrack" data-dir="-1"
+            aria-label="Scroll left">‹</button>
           <div class="card-track top10-track" id="projectsTrack"></div>
-          <button class="scroll-arrow right" data-scroll="projectsTrack" data-dir="1" aria-label="Scroll right">›</button>
+          <button class="scroll-arrow right" data-scroll="projectsTrack" data-dir="1"
+            aria-label="Scroll right">›</button>
         </div>
       </section>
 
@@ -201,9 +190,11 @@
           </div>
         </div>
         <div class="carousel-wrap">
-          <button class="scroll-arrow left" data-scroll="experienceTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <button class="scroll-arrow left" data-scroll="experienceTrack" data-dir="-1"
+            aria-label="Scroll left">‹</button>
           <div class="card-track" id="experienceTrack"></div>
-          <button class="scroll-arrow right" data-scroll="experienceTrack" data-dir="1" aria-label="Scroll right">›</button>
+          <button class="scroll-arrow right" data-scroll="experienceTrack" data-dir="1"
+            aria-label="Scroll right">›</button>
         </div>
       </section>
 
@@ -246,28 +237,36 @@
             </div>
 
             <p class="contact-desc" id="contactSummaryText">
-              Open to internships, Python full-stack projects, embedded hardware/IoT builds, and engineering collaborations.
+              Open to internships, Python full-stack projects, embedded hardware/IoT builds, and engineering
+              collaborations.
             </p>
 
             <div class="direct-cards">
               <div class="direct-item">
                 <span class="label">EMAIL</span>
-                <a id="contactEmailLink" href="mailto:25495a0420@qiscet.edu.in">25495a0420@qiscet.edu.in</a>
+                <div id="contactEmailGroup" style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; text-align:right;">
+                  <a href="mailto:rickt2733@gmail.com">rickt2733@gmail.com</a>
+                  <a href="mailto:sumiyonukonduri@gmail.com">sumiyonukonduri@gmail.com</a>
+                </div>
               </div>
               <div class="direct-item">
                 <span class="label">PHONE</span>
                 <span id="contactPhoneText">8008370274</span>
               </div>
               <div class="direct-item">
-                <span class="label">BYTEXL</span>
-                <span id="contactByteXlText">6440 • Rank 7 in QIS</span>
+                <span class="label">LOCATION</span>
+                <span id="contactLocationText">Ongole, Andhra Pradesh</span>
               </div>
             </div>
 
             <div class="social-links">
-              <a class="nf-btn small red" id="linkGithub" href="https://github.com/Ricky27333" target="_blank" rel="noopener">GitHub ↗</a>
-              <a class="nf-btn small secondary" id="linkLinkedin" href="https://www.linkedin.com/in/sumiyon-konduri" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a class="nf-btn small secondary" id="linkBytexl" href="https://app.bytexl.ai/@kondurisumiyonu" target="_blank" rel="noopener">byteXL ↗</a>
+              <a class="nf-btn small red" id="linkGithub" href="https://github.com/Ricky27333" target="_blank"
+                rel="noopener">GitHub ↗</a>
+              <a class="nf-btn small secondary" id="linkLinkedin" href="https://www.linkedin.com/in/sumiyon-konduri"
+                target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="nf-btn small secondary" id="linkBytexl" href="https://app.bytexl.ai/@kondurisumiyonu"
+                target="_blank" rel="noopener">byteXL ↗</a>
+              <a class="nf-btn small secondary" id="linkHackerrank" href="https://www.hackerrank.com/profile/ricky27333" target="_blank" rel="noopener">HackerRank ↗</a>
             </div>
           </div>
 
@@ -300,7 +299,8 @@
             </div>
             <label class="field">
               <span>Message</span>
-              <textarea id="msgBody" rows="3" required minlength="5" placeholder="Write your message or opportunity details..."></textarea>
+              <textarea id="msgBody" rows="3" required minlength="5"
+                placeholder="Write your message or opportunity details..."></textarea>
             </label>
             <div class="form-footer">
               <button class="nf-btn red" type="submit">Send Message</button>
@@ -318,7 +318,8 @@
 
     <footer class="site-footer">
       <span>SUMIFLIX • Konduri Sumiyonu • Python FastAPI + SQLite</span>
-      <span class="status-dot-wrap"><span class="status-dot"></span><span id="backendHealthText">API Connected</span></span>
+      <span class="status-dot-wrap"><span class="status-dot"></span><span id="backendHealthText">API
+          Connected</span></span>
     </footer>
   </div>
 
@@ -333,4 +334,5 @@
   <script src="/static/js/posters.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
+
 </html>

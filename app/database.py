@@ -48,11 +48,10 @@ def init_db() -> None:
                 email TEXT NOT NULL,
                 phone TEXT NOT NULL,
                 summary TEXT NOT NULL,
-                bytexl_score INTEGER NOT NULL,
-                bytexl_rank TEXT NOT NULL,
                 github_url TEXT NOT NULL,
                 linkedin_url TEXT NOT NULL,
-                bytexl_url TEXT NOT NULL
+                bytexl_url TEXT NOT NULL,
+                hackerrank_url TEXT NOT NULL DEFAULT ''
             );
 
             CREATE TABLE IF NOT EXISTS projects (
@@ -76,7 +75,7 @@ def init_db() -> None:
 
             CREATE TABLE IF NOT EXISTS skills (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
+                name TEXT UNIQUE NOT NULL,
                 category TEXT NOT NULL,
                 verified_on TEXT NOT NULL DEFAULT '',
                 tagline TEXT NOT NULL,
@@ -95,12 +94,13 @@ def init_db() -> None:
                 badge TEXT NOT NULL,
                 description TEXT NOT NULL,
                 highlights_json TEXT NOT NULL,
-                sort_order INTEGER NOT NULL DEFAULT 0
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                UNIQUE(title, organization)
             );
 
             CREATE TABLE IF NOT EXISTS awards (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
+                title TEXT UNIQUE NOT NULL,
                 event_name TEXT NOT NULL,
                 rank_label TEXT NOT NULL,
                 year_label TEXT NOT NULL DEFAULT '2026',
@@ -124,5 +124,26 @@ def init_db() -> None:
                 body TEXT NOT NULL,
                 created_at TEXT NOT NULL
             );
+
+            DELETE FROM skills
+            WHERE id NOT IN (SELECT MIN(id) FROM skills GROUP BY name);
+
+            DELETE FROM experiences
+            WHERE id NOT IN (SELECT MIN(id) FROM experiences GROUP BY title, organization);
+
+            DELETE FROM awards
+            WHERE id NOT IN (SELECT MIN(id) FROM awards GROUP BY title);
+
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_skills_name ON skills(name);
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_experiences_title_org ON experiences(title, organization);
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_awards_title ON awards(title);
             """
         )
+
+        profile_cols = {
+            row["name"] for row in conn.execute("PRAGMA table_info(profile)").fetchall()
+        }
+        if "hackerrank_url" not in profile_cols:
+            conn.execute(
+                "ALTER TABLE profile ADD COLUMN hackerrank_url TEXT NOT NULL DEFAULT ''"
+            )
