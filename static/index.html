@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUMIFLIX — Konduri Sumiyonu | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Netflix "Who's Watching?" Profile Gate -->
+  <section class="profile-gate" id="profileGate" aria-label="Choose Viewer Profile">
+    <div class="gate-brand">SUMIFLIX</div>
+    <h1 class="gate-title">Who's exploring Konduri's portfolio?</h1>
+    <div class="profile-grid">
+      <button class="profile-card" data-profile="Recruiter">
+        <div class="avatar avatar-red" aria-hidden="true">
+          <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
+        </div>
+        <span class="profile-name">Recruiter</span>
+      </button>
+      <button class="profile-card" data-profile="Tech Lead">
+        <div class="avatar avatar-blue" aria-hidden="true">
+          <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
+        </div>
+        <span class="profile-name">Tech Lead</span>
+      </button>
+      <button class="profile-card" data-profile="Client">
+        <div class="avatar avatar-gold" aria-hidden="true">
+          <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
+        </div>
+        <span class="profile-name">Client</span>
+      </button>
+      <button class="profile-card" data-profile="Guest">
+        <div class="avatar avatar-green" aria-hidden="true">
+          <span class="eye left"></span><span class="eye right"></span><span class="smile"></span>
+        </div>
+        <span class="profile-name">Guest</span>
+      </button>
+    </div>
+    <div class="gate-actions">
+      <button class="nf-btn secondary" id="gateResumeBtn">Skip Intro &amp; Open Resume</button>
+    </div>
+  </section>
+
+  <!-- Main SUMIFLIX App -->
+  <div class="app-shell hidden" id="appShell">
+    <!-- Sticky Netflix Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="nav-left">
+        <a href="#hero" class="brand-logo">SUMIFLIX</a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#row-projects" class="nav-link">Projects</a>
+          <a href="#row-skills" class="nav-link">Skills</a>
+          <a href="#row-experience" class="nav-link">Experience</a>
+          <a href="#row-awards" class="nav-link">Awards</a>
+          <a href="#row-mylist" class="nav-link">My List <span class="nav-badge" id="myListBadge">0</span></a>
+          <a href="#contact-section" class="nav-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <div class="search-box" id="searchBox">
+          <button class="icon-btn" id="searchToggleBtn" aria-label="Search portfolio">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Projects, Python, IoT, QIS..."
+            aria-label="Search portfolio items"
+          />
+        </div>
+
+        <button class="nf-btn small outline" id="openResumeBtn">Quick Resume</button>
+
+        <button class="viewer-pill" id="switchProfileBtn" title="Switch viewer profile">
+          <span class="mini-avatar" id="miniAvatar"></span>
+          <span id="viewerLabel">Recruiter</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Results Overlay Section (hidden unless searching) -->
+    <section class="search-results hidden" id="searchResultsSection">
+      <div class="row-header">
+        <h2 id="searchResultsTitle">Search Results</h2>
+        <button class="nf-btn small secondary" id="clearSearchBtn">Clear Search</button>
+      </div>
+      <div class="search-grid" id="searchGrid"></div>
+    </section>
+
+    <!-- Hero Billboard -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-content">
+        <div class="n-series-tag">
+          <span class="n-mark">N</span>
+          <span>ORIGINAL PORTFOLIO</span>
+          <span class="top10-pill">#1 IN QIS • BYTEXL RANK 7</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">KONDURI SUMIYONU</h1>
+        <p class="hero-subline" id="heroSubline">
+          ECE Undergrad (2028) • AIoT, Embedded Systems &amp; Python Full-Stack
+        </p>
+
+        <div class="hero-meta-row">
+          <span class="match-text">99% Match</span>
+          <span>2026</span>
+          <span class="maturity-box">byteXL 6440</span>
+          <span>4 Projects</span>
+          <span class="hd-box">4K FULL-STACK</span>
+        </div>
+
+        <p class="hero-overview" id="heroOverview">
+          Featuring <strong>AIoT Vertical Farming (AgriNeX)</strong> — multi-soil cultivation with AI, ML, and Image Processing — alongside Indoor Air Quality Monitoring, Arduino Radar Detection, and Pioneer Online fiber-optic engineering.
+        </p>
+
+        <div class="hero-cta-row">
+          <a
+            href="https://agrinex.vercel.app/"
+            target="_blank"
+            rel="noopener"
+            class="nf-btn play"
+            id="heroPlayBtn"
+          >
+            <span class="play-tri">▶</span> View Live AgriNeX
+          </a>
+          <button class="nf-btn info" id="heroInfoBtn">
+            <span class="info-icon">ⓘ</span> More Info &amp; Demo
+          </button>
+          <button class="nf-btn secondary" id="heroListBtn">+ My List</button>
+        </div>
+      </div>
+
+      <div class="hero-rating-tag" id="heroViewerGreeting">
+        <span>FOR RECRUITERS</span>
+      </div>
+    </section>
+
+    <!-- Main Content Rows -->
+    <main class="catalog-rows" id="catalogMain">
+      <!-- Row 1: Top Projects -->
+      <section class="carousel-section" id="row-projects">
+        <div class="row-header">
+          <h2>Top Projects on SUMIFLIX</h2>
+          <span class="row-hint">Click any title for specs &amp; interactive simulator</span>
+        </div>
+        <div class="carousel-wrap">
+          <button class="scroll-arrow left" data-scroll="projectsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <div class="card-track top10-track" id="projectsTrack"></div>
+          <button class="scroll-arrow right" data-scroll="projectsTrack" data-dir="1" aria-label="Scroll right">›</button>
+        </div>
+      </section>
+
+      <!-- Row 2: Skills & byteXL Verified -->
+      <section class="carousel-section" id="row-skills">
+        <div class="row-header">
+          <h2>Binge-Worthy Tech Stack &amp; Verified Skills</h2>
+          <div class="filter-pills" id="skillFilterPills"></div>
+        </div>
+        <div class="carousel-wrap">
+          <button class="scroll-arrow left" data-scroll="skillsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <div class="card-track" id="skillsTrack"></div>
+          <button class="scroll-arrow right" data-scroll="skillsTrack" data-dir="1" aria-label="Scroll right">›</button>
+        </div>
+      </section>
+
+      <!-- Row 3: Experience, Education & Certifications -->
+      <section class="carousel-section" id="row-experience">
+        <div class="row-header">
+          <h2>Seasons &amp; Episodes: Experience, Education &amp; Certs</h2>
+          <div class="filter-pills" id="expFilterPills">
+            <button class="pill active" data-exp-kind="All">All Seasons</button>
+            <button class="pill" data-exp-kind="Experience">Experience</button>
+            <button class="pill" data-exp-kind="Education">Education</button>
+            <button class="pill" data-exp-kind="Certification">Certifications</button>
+          </div>
+        </div>
+        <div class="carousel-wrap">
+          <button class="scroll-arrow left" data-scroll="experienceTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <div class="card-track" id="experienceTrack"></div>
+          <button class="scroll-arrow right" data-scroll="experienceTrack" data-dir="1" aria-label="Scroll right">›</button>
+        </div>
+      </section>
+
+      <!-- Row 4: Award-Winning Originals -->
+      <section class="carousel-section" id="row-awards">
+        <div class="row-header">
+          <h2>Award-Winning Originals</h2>
+          <span class="row-hint">Hackathons &amp; Project Expos</span>
+        </div>
+        <div class="carousel-wrap">
+          <button class="scroll-arrow left" data-scroll="awardsTrack" data-dir="-1" aria-label="Scroll left">‹</button>
+          <div class="card-track" id="awardsTrack"></div>
+          <button class="scroll-arrow right" data-scroll="awardsTrack" data-dir="1" aria-label="Scroll right">›</button>
+        </div>
+      </section>
+
+      <!-- Row 5: My List -->
+      <section class="carousel-section" id="row-mylist">
+        <div class="row-header">
+          <h2>My List</h2>
+          <span class="row-hint" id="myListHint">Click + My List on any project or skill to bookmark it in SQLite</span>
+        </div>
+        <div class="card-track" id="myListTrack"></div>
+      </section>
+
+      <!-- Contact / Casting Call Section -->
+      <section class="contact-section" id="contact-section">
+        <div class="contact-grid">
+          <div class="contact-info-panel">
+            <div class="n-series-tag">
+              <span class="n-mark">N</span>
+              <span>CASTING CALL &amp; COLLABORATION</span>
+            </div>
+            <h2>Ready to cast Konduri on your next team?</h2>
+            <p class="contact-desc" id="contactSummaryText">
+              Available for internships, Python full-stack builds, AIoT prototypes, and embedded systems projects.
+            </p>
+
+            <div class="direct-cards">
+              <div class="direct-item">
+                <span class="label">EMAIL</span>
+                <a id="contactEmailLink" href="mailto:25495a0420@qiscet.edu.in">25495a0420@qiscet.edu.in</a>
+              </div>
+              <div class="direct-item">
+                <span class="label">PHONE</span>
+                <span id="contactPhoneText">8008370274</span>
+              </div>
+              <div class="direct-item">
+                <span class="label">BYTEXL SCORE</span>
+                <span id="contactByteXlText">6440 • Rank 7 in QIS</span>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a class="nf-btn small secondary" id="linkGithub" href="https://github.com/Ricky27333" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="nf-btn small secondary" id="linkLinkedin" href="https://www.linkedin.com/in/sumiyon-konduri" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="nf-btn small secondary" id="linkBytexl" href="https://app.bytexl.ai/@kondurisumiyonu" target="_blank" rel="noopener">byteXL ↗</a>
+            </div>
+          </div>
+
+          <form class="contact-form-panel" id="contactForm">
+            <h3>Send an Inquiry</h3>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" id="senderName" required minlength="2" placeholder="Hiring Manager / Founder" />
+              </label>
+              <label class="field">
+                <span>Your Email</span>
+                <input type="email" id="senderEmail" required placeholder="name@company.com" />
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Viewing As</span>
+                <select id="roleContext">
+                  <option value="Recruiter">Recruiter</option>
+                  <option value="Tech Lead">Tech Lead</option>
+                  <option value="Client">Client</option>
+                  <option value="Teammate">Teammate</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Subject</span>
+                <input type="text" id="msgSubject" required minlength="2" placeholder="Internship / AIoT Role" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Message</span>
+              <textarea id="msgBody" rows="3" required minlength="5" placeholder="Tell Konduri about the role or project..."></textarea>
+            </label>
+            <div class="form-footer">
+              <button class="nf-btn play" type="submit">Send Message</button>
+              <span class="form-feedback" id="formFeedback"></span>
+            </div>
+
+            <div class="recent-messages-wrap">
+              <h4>Recent Viewer Notes</h4>
+              <div class="recent-messages" id="recentMessages">Loading...</div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SUMIFLIX • Built with Python FastAPI + SQLite for Konduri Sumiyonu</span>
+      <span class="status-dot-wrap"><span class="status-dot"></span><span id="backendHealthText">API Connected</span></span>
+    </footer>
+  </div>
+
+  <!-- Netflix Title Detail / Resume Modal -->
+  <div class="modal-overlay hidden" id="detailModalOverlay" role="dialog" aria-modal="true">
+    <div class="detail-modal">
+      <button class="modal-close" id="detailModalClose" aria-label="Close details">✕</button>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/posters.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
